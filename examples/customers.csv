@@ -1,0 +1,12 @@
+id,name,email,age,country,signup_date,active
+1,Test User 01,user01@example.com,36,UK,2024-01-15,true
+2,Test User 02,user02@example.com,41,UK,2024-02-03,yes
+3,Test User 03,user03@example.com,85,US,2024-02-20,true
+4,Test User 04,,29,FI,2024-03-01,false
+5,Test User 05,user05@example.com,,US,2024-03-12,true
+2,Test User 02,user02@example.com,41,UK,2024-02-03,yes
+6,Test User 06,user06@example.com,15,NZ,2024-04-01,true
+7,Test User 07,user07@example.com,81,US,2024-04-18,no
+8,Test User 08,user08@example.com,140,US,2024-05-02,true
+9,Test User 09,user01@example.com,50,UK,2024-05-20,true
+10,Test User 10,user10@example.com,72,NL,2024-06-11,false

@@ -1,0 +1,20 @@
+# Same source, written to CSV, keeping only active adults.
+name: active_customers
+
+source:
+  type: csv
+  path: customers.csv
+
+steps:
+  - type: cast
+    types: { age: int, active: bool }
+  - type: filter
+    expr: "active and age is not None and age >= 18"
+  - type: select
+    columns: [id, name, country]
+
+sink:
+  type: csv
+  path: output/active_customers.csv
+
+summary: output/active_customers_summary.json

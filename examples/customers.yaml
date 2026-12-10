@@ -1,0 +1,46 @@
+# Example pipeline: clean a customer CSV and load it into SQLite.
+# Run from anywhere:  pipekit run examples/customers.yaml
+# Relative paths are resolved against this file's folder.
+name: customers
+
+source:
+  type: csv
+  path: customers.csv
+
+steps:
+  - type: select
+    columns: [id, name, email, age, country, signup_date, active]
+    rename: { name: full_name }
+
+  - type: cast
+    types:
+      id: int
+      age: int
+      signup_date: date
+      active: bool
+
+  - type: dedupe
+    keys: [id]
+
+  - type: drop_nulls
+    columns: [email]
+
+  - type: filter
+    expr: "age is None or age >= 18"
+
+  - type: validate
+    name: quality_checks
+    required: [id, email]
+    not_null: [id, age]
+    unique: [id, email]
+    ranges:
+      age: { min: 0, max: 120 }
+    rejects: output/customers_rejects.csv
+
+sink:
+  type: sqlite
+  path: output/customers.db
+  table: customers
+  mode: replace
+
+summary: output/customers_summary.json
